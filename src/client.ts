@@ -9,3 +9,5 @@ export const MODELS = {
   opus: "claude-opus-5-5",
   fable: "claude-fable-5-1",
 } as const;
+
+export type ModelId = (typeof MODELS)[keyof typeof MODELS];

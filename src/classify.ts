@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { client, MODELS } from "./client.js";
+import { client, MODELS, type ModelId } from "./client.js";
 
 const SYSTEM = `You triage tickets for an online store.
 Reply with JSON only: {"category": "...", "priority": "..."}
@@ -11,10 +11,10 @@ const Result = z.object({
   priority: z.enum(["low", "normal", "urgent"]),
 });
 
-export async function classify(ticket: string) {
+export async function classify(ticket: string, model: ModelId = MODELS.haiku) {
   const response = await client.messages.create({
-    model: MODELS.haiku,
-    max_tokens: 1024,
+    model,
+    max_tokens: 2048,
     system: SYSTEM,
     messages: [{ role: "user", content: ticket }],
   });
